@@ -1,0 +1,114 @@
+<Window x:Class="Freefify.LyricManagerWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Lyric Manager"
+        Width="520" Height="620"
+        MinWidth="480" MinHeight="520"
+        WindowStartupLocation="CenterOwner"
+        Background="#1E1E1E">
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Title -->
+        <TextBlock Grid.Row="0" Text="Find Lyrics"
+                   Foreground="White" FontSize="20" FontWeight="Bold"
+                   Margin="0,0,0,4"/>
+
+        <!-- Target song line -->
+        <TextBlock x:Name="TargetSongText" Grid.Row="1"
+                   Text="—" Foreground="#AAAAAA" FontSize="12"
+                   Margin="0,0,0,12"/>
+
+        <!-- Search bar -->
+        <Grid Grid.Row="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <TextBox x:Name="SearchBox" Grid.Column="0"
+                     Padding="8,6"
+                     Background="#2A2A2A" Foreground="White"
+                     BorderBrush="#444444"
+                     KeyDown="OnSearchKeyDown"/>
+            <Button x:Name="SearchButton" Grid.Column="1"
+                    Content="🔍 Search"
+                    Margin="8,0,0,0" Padding="12,6"
+                    Click="OnSearchClicked"/>
+        </Grid>
+
+        <!-- Results list -->
+        <ListBox x:Name="ResultsList" Grid.Row="3"
+                 Margin="0,12,0,0"
+                 Background="#252525" Foreground="White"
+                 BorderBrush="#333333"
+                 HorizontalContentAlignment="Stretch">
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <StackPanel Margin="4">
+                        <TextBlock Text="{Binding TrackName}" Foreground="White"
+                                   FontSize="14" FontWeight="SemiBold"
+                                   TextTrimming="CharacterEllipsis"/>
+                        <TextBlock Foreground="#AAAAAA" FontSize="12">
+                            <Run Text="{Binding ArtistName, Mode=OneWay}"/>
+                            <Run Text=" • "/>
+                            <Run Text="{Binding AlbumName, Mode=OneWay}"/>
+                        </TextBlock>
+                        <TextBlock Foreground="#66BB6A" FontSize="11"
+                                   Text="{Binding KindLabel, Mode=OneWay}"/>
+                    </StackPanel>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+
+        <!-- Manual paste / edit box -->
+        <Grid Grid.Row="4" Margin="0,12,0,0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <TextBlock Grid.Row="0" Text="Manual lyrics (LRC or plain text)"
+                       Foreground="#AAAAAA" FontSize="12" Margin="0,0,0,4"/>
+            <TextBox x:Name="ManualBox" Grid.Row="1"
+                     Height="120"
+                     AcceptsReturn="True"
+                     TextWrapping="Wrap"
+                     VerticalScrollBarVisibility="Auto"
+                     Padding="8"
+                     Background="#2A2A2A" Foreground="White"
+                     BorderBrush="#444444"
+                     FontFamily="Consolas"/>
+        </Grid>
+
+        <!-- Action buttons -->
+        <StackPanel Grid.Row="5" Orientation="Horizontal" Margin="0,10,0,0">
+            <Button Content="📋 Paste from Clipboard"
+                    Padding="10,6" Margin="0,0,8,0"
+                    Click="OnPasteClipboardClicked"/>
+            <Button Content="💾 Save"
+                    Padding="10,6" Margin="0,0,8,0"
+                    Background="#1DB954" Foreground="Black"
+                    Click="OnSaveManualClicked"/>
+            <Button x:Name="DeleteButton" Content="🗑 Delete"
+                    Padding="10,6" Margin="0,0,8,0"
+                    Background="#B00020" Foreground="White"
+                    Click="OnDeleteClicked"
+                    Visibility="Collapsed"/>
+            <Button Content="Close"
+                    Padding="10,6"
+                    Click="OnCloseClicked"/>
+        </StackPanel>
+
+        <!-- Status -->
+        <TextBlock x:Name="StatusText" Grid.Row="6"
+                   Text="" Foreground="#66BB6A" FontSize="12"
+                   Margin="0,8,0,0"/>
+    </Grid>
+</Window>

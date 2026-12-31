@@ -1,0 +1,39 @@
+﻿<Window x:Class="Freefify.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        Topmost="True"
+        ShowInTaskbar="False"
+        ResizeMode="NoResize"
+        Width="900" Height="500"
+        WindowStartupLocation="Manual"
+        Left="500" Top="250">
+    <Grid Background="Transparent" ClipToBounds="True">
+        <ItemsControl x:Name="LyricList"
+                      HorizontalAlignment="Center"
+                      VerticalAlignment="Center"
+                      Margin="0,40">
+            <ItemsControl.RenderTransform>
+                <TranslateTransform Y="0"/>
+            </ItemsControl.RenderTransform>
+            <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                    <TextBlock Text="{Binding Text}"
+                               Foreground="White"
+                               FontSize="36"
+                               FontWeight="SemiBold"
+                               TextAlignment="Center"
+                               TextWrapping="Wrap"
+                               Margin="0,6"
+                               Opacity="{Binding Opacity}">
+                        <TextBlock.Effect>
+                            <DropShadowEffect Color="Black" BlurRadius="10" ShadowDepth="0" Opacity="1"/>
+                        </TextBlock.Effect>
+                    </TextBlock>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+    </Grid>
+</Window>
